@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير تحليل SEO الشامل - hdf.com.sa</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Design Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            turquoise: '#40E0D0',
+                            seaBlue: '#006994',
+                            dark: '#011627',
+                            accent: '#00F5FF'
+                        }
+                    },
+                    animation: {
+                        'soft-float': 'softFloat 4s ease-in-out infinite',
+                        'glow-pulse': 'glowPulse 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        softFloat: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        glowPulse: {
+                            '0%': { boxShadow: '0 0 5px rgba(64, 224, 208, 0.4), 0 0 10px rgba(64, 224, 208, 0.2)' },
+                            '100%': { boxShadow: '0 0 20px rgba(64, 224, 208, 0.8), 0 0 30px rgba(64, 224, 208, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #004d4d 0%, #005f73 50%, #011627 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .motion-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+
+        .motion-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: rgba(1, 22, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(64, 224, 208, 0.2);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(64, 224, 208, 0.5);
+            background: rgba(1, 22, 39, 0.8);
+        }
+
+        .watermark-frame {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 85px;
+            height: 85px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(64, 224, 208, 0.4);
+            border-radius: 20px;
+            padding: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+
+        .logo-square {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 2px solid #40E0D0;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to left, #40E0D0, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Glowing Floating Watermark -->
+    <a href="https://shera3agency.com/" target="_blank" class="watermark-frame animate-soft-float animate-glow-pulse">
+        <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="w-full h-full object-cover rounded-xl">
+    </a>
+
+    <!-- Header Section -->
+    <header class="relative min-h-[60vh] flex items-center justify-center text-center px-4 py-16">
+        <div class="relative z-10 max-w-4xl">
+            <div class="mb-10 flex justify-center">
+                <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="HDF Logo" class="logo-square animate-soft-float shadow-2xl">
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 text-gradient">
+                تقرير تحليل تحسين محركات البحث (SEO)
+            </h1>
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-white/90">لموقع: hdf.com.sa</h2>
+            <div class="inline-block px-8 py-3 glass-card border-brand-turquoise">
+                <p class="text-brand-turquoise font-semibold italic text-lg tracking-wide">إعداد: شركة شراع للتسويق الرقمي</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 space-y-24 pb-20">
+
+        <!-- Section 1: Executive Summary -->
+        <section class="motion-section">
+            <div class="glass-card p-10 border-r-8 border-brand-turquoise">
+                <h3 class="text-3xl font-black mb-8 text-brand-turquoise italic">أولًا: الملخص التنفيذي</h3>
+                <p class="text-xl leading-relaxed text-gray-200">
+                    يُظهر التحليل الشامل لموقع <span class="text-brand-turquoise font-bold">hdf.com.sa</span> قوة واضحة في الزيارات العضوية، إلا أن المشاكل التقنية وسرعة الموقع تشكل عائقاً أمام تحويل هذا الترافيك إلى مبيعات حقيقية. التقرير التالي يستعرض الوضع عبر رسوم بيانية تفصيلية.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Overall Metrics Chart -->
+        <section class="motion-section">
+            <h3 class="text-3xl font-black mb-12 text-center text-gradient underline decoration-brand-turquoise underline-offset-8">ثانيًا: نظرة عامة على المقاييس</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass-card p-8">
+                    <h4 class="text-xl font-bold mb-6 text-center">توزيع الروابط والزيارات</h4>
+                    <div class="chart-container">
+                        <canvas id="overviewChart"></canvas>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-card p-6 text-center flex flex-col justify-center">
+                        <div class="text-brand-turquoise text-4xl font-black">28</div>
+                        <div class="text-xs text-gray-400 mt-2">Authority Score</div>
+                    </div>
+                    <div class="glass-card p-6 text-center flex flex-col justify-center">
+                        <div class="text-brand-turquoise text-4xl font-black">57.9K</div>
+                        <div class="text-xs text-gray-400 mt-2">Organic Traffic</div>
+                    </div>
+                    <div class="glass-card p-6 text-center flex flex-col justify-center">
+                        <div class="text-brand-turquoise text-4xl font-black">1.4K</div>
+                        <div class="text-xs text-gray-400 mt-2">Ref. Domains</div>
+                    </div>
+                    <div class="glass-card p-6 text-center flex flex-col justify-center">
+                        <div class="text-brand-turquoise text-4xl font-black">15.6K</div>
+                        <div class="text-xs text-gray-400 mt-2">Backlinks</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Geographic Distribution Chart -->
+        <section class="motion-section">
+            <h3 class="text-3xl font-black mb-12 border-r-8 border-brand-seaBlue pr-6">ثالثًا: التوزيع الجغرافي للزيارات</h3>
+            <div class="glass-card p-8">
+                <div class="chart-container" style="height: 400px; max-width: 800px;">
+                    <canvas id="geoChart"></canvas>
+                </div>
+                <p class="mt-8 text-center text-gray-400 italic">الاستنتاج: سيطرة كاملة على السوق السعودي مع وجود نمو في السوق المصري.</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Search Intent & Backlinks Doughnuts -->
+        <section class="motion-section">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="glass-card p-8 text-center">
+                    <h4 class="text-xl font-bold mb-6 text-brand-turquoise italic">نية البحث (Search Intent)</h4>
+                    <div class="chart-container">
+                        <canvas id="intentChart"></canvas>
+                    </div>
+                    <p class="mt-6 text-xs text-yellow-400">70% من الزيارات معلوماتية، مما يتطلب استراتيجية تحويل أقوى.</p>
+                </div>
+                <div class="glass-card p-8 text-center">
+                    <h4 class="text-xl font-bold mb-6 text-brand-turquoise italic">أنواع الروابط الخلفية</h4>
+                    <div class="chart-container">
+                        <canvas id="backlinksTypeChart"></canvas>
+                    </div>
+                    <p class="mt-6 text-xs text-gray-400">92% روابط نصية، مما يعزز أرشفة المحتوى.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: PageSpeed Radial Charts -->
+        <section class="motion-section">
+            <h3 class="text-3xl font-black mb-12 text-center text-gradient">سابعًا: سرعة الموقع (PageSpeed Score)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="glass-card p-8 flex flex-col items-center">
+                    <h4 class="text-xl font-bold text-red-400 mb-6">📱 أداء الموبايل</h4>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="mobileSpeedChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <div class="text-3xl font-black text-red-500">28/100</div>
+                        <p class="text-sm text-gray-500">LCP: 20.7 ثانية</p>
+                    </div>
+                </div>
+                <div class="glass-card p-8 flex flex-col items-center">
+                    <h4 class="text-xl font-bold text-yellow-400 mb-6">💻 أداء الديسكتوب</h4>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="desktopSpeedChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <div class="text-3xl font-black text-yellow-500">35/100</div>
+                        <p class="text-sm text-gray-500">LCP: 4.9 ثانية</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Radar Comparison -->
+        <section class="motion-section">
+            <div class="glass-card p-10">
+                <h3 class="text-3xl font-black mb-12 text-center text-brand-turquoise italic">عاشرًا: جودة الدومين والروابط</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-4 bg-red-500/20 rounded-xl border border-red-500/50 flex justify-between items-center">
+                            <span class="font-bold">الروابط المعطلة (Dead Links)</span>
+                            <span class="text-3xl font-black text-red-500 animate-pulse">407</span>
+                        </div>
+                        <div class="p-4 bg-green-500/10 rounded-xl border border-green-500/20 flex justify-between items-center">
+                            <span class="font-bold">Spam Score</span>
+                            <span class="text-3xl font-black text-green-400">2%</span>
+                        </div>
+                        <p class="text-sm text-gray-400">سلطة الدومين (DA 18) منخفضة مقارنة بحجم الترافيك، مما يشير لضعف جودة الباكلينكس.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="motion-section text-center pt-10">
+            <h3 class="text-4xl font-black mb-12 text-gradient">الخلاصة والتوصيات</h3>
+            <div class="max-w-4xl mx-auto space-y-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 glass-card border-brand-turquoise">إصلاح الروابط المعطلة (407 رابط)</div>
+                    <div class="p-4 glass-card">تحسين سرعة الموبايل الجذري</div>
+                    <div class="p-4 glass-card border-brand-turquoise">بناء باكلينكس عالية الجودة</div>
+                    <div class="p-4 glass-card">تحسين Meta Titles & CTR</div>
+                </div>
+                <div class="flex justify-center">
+                    <a href="https://api.whatsapp.com/send/?phone=966552809979&text&type=phone_number&app_absent=0" target="_blank" class="bg-green-600 hover:bg-green-500 text-white text-2xl font-black px-12 py-5 rounded-2xl shadow-2xl transition-all hover:scale-105 flex items-center gap-4">
+                        <span>ابدأ تحسين السيو الآن</span>
+                        <span class="text-3xl">💬</span>
+                    </a>
+                </div>
+                <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="w-24 h-24 mx-auto rounded-xl border border-brand-turquoise/30 mt-12">
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black/80 py-10 text-center border-t border-brand-turquoise/20">
+        <p class="text-lg text-gray-400">جميع الحقوق محفوظة لدى <span class="text-brand-turquoise font-bold">shera3 agency</span></p>
+    </footer>
+
+    <script>
+        // --- Utility: Label Wrapping ---
+        function wrapLabels(labels, maxChars = 16) {
+            return labels.map(label => {
+                if (label.length <= maxChars) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + " " + words[i]).length <= maxChars) {
+                        currentLine += " " + words[i];
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            });
+        }
+
+        // --- Chart Tooltip Config ---
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        // --- 1. Overview Bar Chart ---
+        new Chart(document.getElementById('overviewChart'), {
+            type: 'bar',
+            data: {
+                labels: wrapLabels(['Organic Traffic', 'Backlinks']),
+                datasets: [{
+                    label: 'الحجم الحالي',
+                    data: [57900, 15600],
+                    backgroundColor: ['#40E0D0', '#006994'],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { tooltip: tooltipConfig, legend: { display: false } },
+                scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.1)' } } }
+            }
+        });
+
+        // --- 2. Geo Bar Chart ---
+        new Chart(document.getElementById('geoChart'), {
+            type: 'bar',
+            data: {
+                labels: wrapLabels(['المملكة العربية السعودية', 'مصر', 'الإمارات']),
+                datasets: [{
+                    label: 'الزيارات الشهرية',
+                    data: [57900, 1500, 189],
+                    backgroundColor: '#40E0D0',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { tooltip: tooltipConfig },
+                scales: { x: { grid: { color: 'rgba(255,255,255,0.1)' } } }
+            }
+        });
+
+        // --- 3. Intent Doughnut ---
+        new Chart(document.getElementById('intentChart'), {
+            type: 'doughnut',
+            data: {
+                labels: wrapLabels(['معلوماتي', 'بيعي', 'تجاري', 'ملاحي']),
+                datasets: [{
+                    data: [70.2, 11.8, 11.5, 6.5],
+                    backgroundColor: ['#40E0D0', '#006994', '#00F5FF', '#011627'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { tooltip: tooltipConfig, legend: { position: 'bottom', labels: { color: '#fff' } } }
+            }
+        });
+
+        // --- 4. Backlinks Doughnut ---
+        new Chart(document.getElementById('backlinksTypeChart'), {
+            type: 'doughnut',
+            data: {
+                labels: wrapLabels(['Follow Links', 'Nofollow Links']),
+                datasets: [{
+                    data: [12330, 3260],
+                    backgroundColor: ['#40E0D0', '#FF4D4D'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { tooltip: tooltipConfig, legend: { position: 'bottom', labels: { color: '#fff' } } }
+            }
+        });
+
+        // --- 5 & 6. Speed Charts (Polar Area) ---
+        const speedOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { r: { display: false, max: 100 } },
+            plugins: { tooltip: tooltipConfig, legend: { display: false } }
+        };
+
+        new Chart(document.getElementById('mobileSpeedChart'), {
+            type: 'polarArea',
+            data: {
+                labels: wrapLabels(['Performance']),
+                datasets: [{ data: [28], backgroundColor: 'rgba(239, 68, 68, 0.7)' }]
+            },
+            options: speedOptions
+        });
+
+        new Chart(document.getElementById('desktopSpeedChart'), {
+            type: 'polarArea',
+            data: {
+                labels: wrapLabels(['Performance']),
+                datasets: [{ data: [35], backgroundColor: 'rgba(234, 179, 8, 0.7)' }]
+            },
+            options: speedOptions
+        });
+
+        // --- 7. Radar Chart ---
+        new Chart(document.getElementById('radarChart'), {
+            type: 'radar',
+            data: {
+                labels: wrapLabels(['Domain Authority', 'Page Authority', 'Trust Score']),
+                datasets: [{
+                    label: 'مستويات الثقة',
+                    data: [18, 36, 28],
+                    borderColor: '#40E0D0',
+                    backgroundColor: 'rgba(64, 224, 208, 0.2)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255,255,255,0.1)' },
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        pointLabels: { color: '#fff', font: { family: 'Cairo' } },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: { tooltip: tooltipConfig }
+            }
+        });
+
+        // Motion Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.motion-section').forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
